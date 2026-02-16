@@ -95,7 +95,6 @@ async function registrar(nombre, password, dni, id_rol, id_grupo) {
 
   const idUsuario = insertUser.rows[0].id_usuario;
   await repo.insertarPassHisto(idUsuario, password);
-  await registrarLog(4, idUsuario, 'usuario fue creado');
   return { success: true, message: `Usuario creado exitosamente, `, id_usuario: idUsuario, nombre };
 
 }
